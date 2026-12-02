@@ -217,6 +217,7 @@ function menu(){stop();bg('fire');app.style.justifyContent='';
  const weak=W.filter(w=>err(w[0])>0).length+SA().filter(s=>serr(s)>0).length;
  const card=m=>`<button class="btn card ${m[4]} ${m[0]==='book'?'w2':''}" data-m="${m[0]}">${ic(m[1])}<span><b>${m[2]}</b><small>${m[3]}</small></span></button>`;
  app.innerHTML=`<div class="menuwrap"><div><div class="title"><i class="lamp"></i><div><h1>ENGLISH CRAFT</h1><div class="sub">Английский для начинающих · ${W.length} слов · ${SA().length} предложений</div></div></div>
+ <a class="btn card g" href="egor-dz25.html" style="text-decoration:none;margin-top:14px;min-height:76px">${ic('chest')}<span><b>ДЗ · стр. 25 · Grammar Practice 3</b><small>Пройди 3 уровня — откроется сундук с ответами</small></span></a>
  <div class="chips">Повторяем: ${[1,2,3].map(n=>`<button class="btn sm ${scope&(1<<(n-1))?'g':''}" data-l="${n}" title="${UNITS[n]}">${n}. ${UNITS[n]}</button>`).join('')}</div>
  <div class="gh">Предложения</div><div class="modes">${SMODES.map(card).join('')}</div>
  <div class="gh">Слова</div><div class="modes">${MODES.map(card).join('')}</div></div>
