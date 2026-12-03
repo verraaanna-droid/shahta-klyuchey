@@ -171,7 +171,7 @@ button.slot{font:inherit;color:inherit;cursor:pointer}.slot.bad{background:#a832
 .ln1{display:flex;gap:12px;align-items:flex-start;padding:10px 6px;border-bottom:2px solid #c9b48a;transition:background .2s}
 .ln1.now{background:#fff3b0}.ln1.mine{background:#e6f2d6}.ln1.mine.now{background:#cfe8a8}
 .ln1 .who{flex:none;width:86px;color:#fff;text-align:center;padding:6px 4px;border:3px solid #2a1a0e;text-shadow:1px 1px 0 #0006}.ln1 .who .zh{display:block;font-size:20px}.ln1 .who small{font-size:12px}
-.ln1 .tx{flex:1;min-width:0}.lz{font-size:26px;line-height:1.45}.lp{font-size:17px;color:#5e3a1e}.lr{font-size:16px;font-weight:400;color:#3b2a1a;margin-top:2px}
+.ln1 .ltx{flex:1;min-width:0}.lz{font-size:26px;line-height:1.45}.lp{font-size:17px;color:#5e3a1e}.lr{font-size:16px;font-weight:400;color:#3b2a1a;margin-top:2px}
 .lrb{font:inherit;font-size:13px;font-weight:400;background:none;border:none;color:#7a5232;cursor:pointer;text-decoration:underline;padding:2px 0}
 .ln1>.btn{flex:none;min-height:44px}.gonext{margin-left:auto;align-self:center}
 .wl{width:min(1000px,100%);margin:0 auto}.wr{display:grid;grid-template-columns:52px 30px 150px 150px 1fr;gap:10px;align-items:center;padding:7px 0;border-bottom:2px solid #c9b48a;cursor:pointer}
@@ -306,7 +306,7 @@ function t1(role){stop();stopPlay();bg('pond');
  <div class="rolebar">Читаю за: ${Object.keys(ROLES).map(r=>`<button class="btn sm ${role===r?'sel':''}" data-r="${r}" style="--rc:${RC[r]}"><span class="zh">${r}</span> ${RN(r)}</button>`).join('')}${role?'<button class="btn sm w" data-r="">✕</button>':''}</div></div>
  ${role?`<div class="rtip">Ты — <b>${RN(role)}</b>. Нажми «▶ Весь диалог»: остальные реплики прозвучат, а на твоей — пауза. Прочитай вслух и нажми «Дальше».</div>`:''}
  ${T1.map((l,i)=>`<div class="ln1 ${role===l[0]?'mine':''}" id="l${i}"><div class="who" style="background:${RC[l[0]]}"><span class="zh">${l[0]}</span><small>${RN(l[0])}</small></div>
- <div class="tx"><div class="zh lz">${esc(l[1])}</div>${VIEW.py?`<div class="lp">${P(esc(l[2]))}</div>`:''}${VIEW.ru?`<div class="lr">${esc(l[3])}</div>`:`<button class="lrb" data-i="${i}">перевод ▾</button>`}</div>${sayB(l[1])}</div>`).join('')}
+ <div class="ltx"><div class="zh lz">${esc(l[1])}</div>${VIEW.py?`<div class="lp">${P(esc(l[2]))}</div>`:''}${VIEW.ru?`<div class="lr">${esc(l[3])}</div>`:`<button class="lrb" data-i="${i}">перевод ▾</button>`}</div>${sayB(l[1])}</div>`).join('')}
  </div>`;
  $('#back').onclick=menu;bindSay();bindTogg(()=>t1(role));
  app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>t1(b.dataset.r||undefined));
@@ -323,7 +323,7 @@ function t2(){stop();stopPlay();bg('fire');
  app.innerHTML=`${hud('t2',0,0,'')}
  <div class="parch rd"><div class="rdh"><div><b>Текст 2.</b> <span class="rdsub">Умеешь ли ты готовить блюда китайской кухни?</span></div>
  <div class="row" style="flex-wrap:wrap;justify-content:flex-start">${togg()}<button class="btn sm g" id="all">▶ Весь текст</button></div></div>
- ${T2.map((l,i)=>`<div class="ln1" id="l${i}"><div class="tx"><div class="zh lz">${esc(l[0])}</div>${VIEW.py?`<div class="lp">${P(esc(l[1]))}</div>`:''}${VIEW.ru?`<div class="lr">${esc(l[2])}</div>`:`<button class="lrb" data-i="${i}">перевод ▾</button>`}</div>${sayB(l[0])}</div>`).join('')}
+ ${T2.map((l,i)=>`<div class="ln1" id="l${i}"><div class="ltx"><div class="zh lz">${esc(l[0])}</div>${VIEW.py?`<div class="lp">${P(esc(l[1]))}</div>`:''}${VIEW.ru?`<div class="lr">${esc(l[2])}</div>`:`<button class="lrb" data-i="${i}">перевод ▾</button>`}</div>${sayB(l[0])}</div>`).join('')}
  <div class="rtip">💡 Найди в тексте <b>先 … 然后 … 再</b> и <b>把 … 买来</b> — это темы комментариев.</div></div>`;
  $('#back').onclick=menu;bindSay();bindTogg(t2);
  app.querySelectorAll('.lrb').forEach(b=>b.onclick=()=>{b.outerHTML=`<div class="lr">${esc(T2[+b.dataset.i][2])}</div>`});
